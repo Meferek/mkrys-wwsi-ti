@@ -132,3 +132,27 @@ model Comments {
     
     @@map("comments")
 }
+
+model Movies {
+    id        String    @id @default(auto()) @map("_id") @db.ObjectId
+    title     String
+    year      Int
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    
+    ratings   Ratings[]
+    
+    @@map("movies")
+}
+
+model Ratings {
+    id        String   @id @default(auto()) @map("_id") @db.ObjectId
+    
+    movieId   String   @db.ObjectId
+    movie     Movies   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+    
+    score     Int      // 1-5
+    createdAt DateTime @default(now())
+    
+    @@map("ratings")
+}

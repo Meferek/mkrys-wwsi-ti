@@ -20,6 +20,11 @@ export default function Page() {
                     Przejdź do LAB3
                 </Button>
             </Link>
+            <Link href="/dashboard/lab4">
+                <Button className="w-[320px]" variant="outlined" color="primary" endIcon={<ArrowForwardIosOutlinedIcon className="text-xs" />}>
+                    Przejdź do LAB4
+                </Button>
+            </Link>
         </div>
     );
 }
